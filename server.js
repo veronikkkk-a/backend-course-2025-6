@@ -99,4 +99,19 @@ app.get("/inventory/:id/photo", (req, res) => {
   
     res.send("Photo updated");
   });
+  app.post("/search", (req, res) => {
+    const item = inventory.find(x => x.id == req.body.id);
   
+    if (!item) {
+      return res.status(404).send("Not Found");
+    }
+  
+    let result = { ...item };
+  
+    if (req.body.has_photo) {
+      result.photo_link =
+        `http://${options.host}:${options.port}/inventory/${item.id}/photo`;
+    }
+  
+    res.json(result);
+  });
