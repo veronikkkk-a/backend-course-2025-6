@@ -37,3 +37,6 @@ app.post("/register", upload.single("photo"), (req, res) => {
    
     res.status(201).json(item);
    });
+   app.get("/inventory", (req, res) => {
+    res.json(inventory);
+   });
