@@ -61,3 +61,14 @@ app.post("/register", upload.single("photo"), (req, res) => {
    
     res.json(item);
    });
+   app.delete("/inventory/:id", (req, res) => {
+    const index = inventory.findIndex(x => x.id == req.params.id);
+   
+    if (index === -1) {
+      return res.status(404).send("Not Found");
+    }
+   
+    inventory.splice(index, 1);
+   
+    res.send("Deleted");
+   });
