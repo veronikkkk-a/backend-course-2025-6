@@ -40,3 +40,12 @@ app.post("/register", upload.single("photo"), (req, res) => {
    app.get("/inventory", (req, res) => {
     res.json(inventory);
    });
+   app.get("/inventory/:id", (req, res) => {
+    const item = inventory.find(x => x.id == req.params.id);
+   
+    if (!item) {
+      return res.status(404).send("Not Found");
+    }
+   
+    res.json(item);
+   });
