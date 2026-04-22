@@ -79,3 +79,24 @@ app.post("/register", upload.single("photo"), (req, res) => {
     res.send("Deleted");
   });
   
+app.get("/inventory/:id/photo", (req, res) => {
+    const item = inventory.find(x => x.id == req.params.id);
+  
+    if (!item || !item.photo) {
+      return res.status(404).send("Not Found");
+    }
+  
+    res.sendFile(path.join(__dirname, options.cache, item.photo));
+  });
+  app.put("/inventory/:id/photo", upload.single("photo"), (req, res) => {
+    const item = inventory.find(x => x.id == req.params.id);
+  
+    if (!item) {
+      return res.status(404).send("Not Found");
+    }
+  
+    item.photo = req.file.filename;
+  
+    res.send("Photo updated");
+  });
+  
