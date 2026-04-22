@@ -43,3 +43,39 @@ app.post("/register", upload.single("photo"), (req, res) => {
   
     res.status(201).json(item);
   });
+  app.get("/inventory", (req, res) => {
+    res.status(200).json(inventory);
+  });
+  app.get("/inventory/:id", (req, res) => {
+    const item = inventory.find(x => x.id == req.params.id);
+  
+    if (!item) {
+      return res.status(404).send("Not Found");
+    }
+  
+    res.json(item);
+  });
+  app.put("/inventory/:id", (req, res) => {
+    const item = inventory.find(x => x.id == req.params.id);
+  
+    if (!item) {
+      return res.status(404).send("Not Found");
+    }
+  
+    if (req.body.name) item.name = req.body.name;
+    if (req.body.description) item.description = req.body.description;
+  
+    res.json(item);
+  });
+  app.delete("/inventory/:id", (req, res) => {
+    const index = inventory.findIndex(x => x.id == req.params.id);
+  
+    if (index === -1) {
+      return res.status(404).send("Not Found");
+    }
+  
+    inventory.splice(index, 1);
+  
+    res.send("Deleted");
+  });
+  
